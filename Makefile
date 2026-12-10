@@ -103,7 +103,7 @@ sdist:  ## Create tar.gz source distribution.
 
 release:  # Upload source tarball on https://pypi.python.org/pypi/pysendfile.
 	$(MAKE) sdist
-	$(PYTHON) -m twine upload dist/*.tar.gz
+	$(PYTHON) -m twine upload $(if $(PYPIRC),--config-file "$(PYPIRC)") dist/*.tar.gz
 	$(MAKE) git-tag-release
 
 # Build and upload doc on https://pythonhosted.org/confix/.
