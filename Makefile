@@ -14,31 +14,31 @@ INSTALL_OPTS = `$(PYTHON) -c \
 # Install
 # ===================================================================
 
-clean:  ## Remove all build files.
-	@rm -rfv `find . \
-		-type d -name __pycache__ \
-		-o -type f -name \*.bak \
-		-o -type f -name \*.orig \
-		-o -type f -name \*.pyc \
-		-o -type f -name \*.pyd \
-		-o -type f -name \*.pyo \
-		-o -type f -name \*.rej \
-		-o -type f -name \*.so \
-		-o -type f -name \*.~ \
-		-o -type f -name \*\$testfn`
-	@rm -rfv \
-		*.core \
+.PHONY: clean
+clean:  ## Remove build and temp files.
+	@# generic
+	@rm -rfv -- \
 		*.egg-info \
-		*\@psutil-* \
 		.coverage \
-		.failed-tests.txt \
 		.pytest_cache \
 		.ruff_cache/ \
 		build/ \
 		dist/ \
 		docs/_build/ \
 		htmlcov/ \
+		pytest-cache-files* \
 		wheelhouse
+	@find . -path './.*' -prune -o \( \
+		-type d -name __pycache__ \
+		-o -type f \( \
+			-name '*.bak' \
+			-o -name '*.orig' \
+			-o -name '*.pyd' \
+			-o -name '*.rej' \
+			-o -name '*.so' \
+			-o -name '*~' \
+		\) \
+	\) -prune -exec rm -rfv -- {} +
 
 setup-dev-env:  # useful deps which are nice to have while developing / testing
 	${MAKE} install-git-hooks
